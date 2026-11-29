@@ -24,10 +24,22 @@ describe('Audio Feature Aggregation & Mood Inference', () => {
 
     it('returns nominal baseline defaults when total playtime is 0 ms', () => {
       const zeroPlayRecord: StreamRecord = {
-        endTime: '2026-01-01 12:00',
-        artistName: 'Unknown Artist',
-        trackName: 'Skip Track',
+        id: 'test-0',
+        timestamp: new Date('2026-01-01T12:00:00Z'),
+        isoDate: '2026-01-01',
+        year: 2026,
+        month: 0,
+        yearMonth: '2026-01',
+        hour: 12,
+        dayOfWeek: 4,
         msPlayed: 0,
+        minutesPlayed: 0,
+        trackName: 'Skip Track',
+        artistName: 'Unknown Artist',
+        albumName: 'Single',
+        skipped: true,
+        isPodcast: false,
+        genre: 'Unknown',
       };
 
       const result = calculateAudioFeatures([zeroPlayRecord]);
@@ -40,16 +52,40 @@ describe('Audio Feature Aggregation & Mood Inference', () => {
       // 10 minutes (600,000 ms) of heavy listening vs 10 seconds (10,000 ms) of quick sample
       const records: StreamRecord[] = [
         {
-          endTime: '2026-01-01 12:00',
-          artistName: 'Daft Punk',
-          trackName: 'One More Time',
+          id: 'test-1',
+          timestamp: new Date('2026-01-01T12:00:00Z'),
+          isoDate: '2026-01-01',
+          year: 2026,
+          month: 0,
+          yearMonth: '2026-01',
+          hour: 12,
+          dayOfWeek: 4,
           msPlayed: 600000,
+          minutesPlayed: 10,
+          trackName: 'One More Time',
+          artistName: 'Daft Punk',
+          albumName: 'Discovery',
+          skipped: false,
+          isPodcast: false,
+          genre: 'Electronic',
         },
         {
-          endTime: '2026-01-01 12:10',
-          artistName: 'Chopin',
-          trackName: 'Nocturne',
+          id: 'test-2',
+          timestamp: new Date('2026-01-01T12:10:00Z'),
+          isoDate: '2026-01-01',
+          year: 2026,
+          month: 0,
+          yearMonth: '2026-01',
+          hour: 12,
+          dayOfWeek: 4,
           msPlayed: 10000,
+          minutesPlayed: 10 / 60,
+          trackName: 'Nocturne',
+          artistName: 'Chopin',
+          albumName: 'Nocturnes',
+          skipped: false,
+          isPodcast: false,
+          genre: 'Classical',
         },
       ];
 
